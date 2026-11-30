@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="bn" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>মুক্তঘর (Muktoghor) — জ্ঞান, শিক্ষা ও দৈনন্দিন জীবনের ডিজিটাল ঠিকানা</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['"Hind Siliguri"', '"Plus Jakarta Sans"', 'sans-serif'],
+        arabic: ['"Noto Sans Arabic"', '"Hind Siliguri"', 'sans-serif']
+      },
+      colors: {
+        brand: {
+          50: '#ecfdf5',
+          100: '#d1fae5',
+          500: '#10b981',
+          600: '#059669',
+          700: '#047857',
+          800: '#065f46',
+          900: '#064e3b'
+        }
+      }
+    }
+  }
+};
+</script>
+<style>
+  body { font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif; }
+  [dir="rtl"] { font-family: 'Noto Sans Arabic', 'Hind Siliguri', sans-serif; }
+  .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+</style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors">
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+      <button onclick="resetHome()" class="flex items-center gap-2.5 text-left group">
+        <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center font-bold text-lg shadow-sm group-hover:bg-brand-700 transition">
+          মু
+        </div>
+        <div>
+          <div class="font-bold text-lg leading-tight text-slate-900 dark:text-white">মুক্তঘর <span class="text-xs font-medium text-brand-700 dark:text-brand-400">Muktoghor</span></div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400">জ্ঞান, শিক্ষা ও দৈনন্দিন জীবনের ঠিকানা</div>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <button onclick="openStatusModal()" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          অবস্থা দেখুন
+        </button>
+        <button onclick="openSubmitModal()" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-brand-600 text-white hover:bg-brand-700 shadow-sm transition">
+          + পোস্ট করুন
+        </button>
+        <button onclick="openAdminModal()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+          অ্যাডমিন
+        </button>
+        <button onclick="toggleTheme()" title="থিম বদলান" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <span id="themeIcon">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Triple Date Banner -->
+  <div class="bg-brand-900 text-emerald-50 border-b border-brand-800">
+    <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <span>📅 <strong id="gregorianDate"></strong></span>
+        <span>🌿 বাংলা: <strong id="banglaDate"></strong></span>
+        <span>🌙 হিজরি: <strong id="hijriDate"></strong></span>
+      </div>
+      <div id="pendingBadge" class="text-[11px] bg-brand-800 px-2.5 py-0.5 rounded-full text-emerald-200">
+        অপেক্ষমাণ জমা: <span id="pendingCount">0</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto px-4 py-6">
+    <!-- Hero & Search -->
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 mb-6 shadow-xs">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h1 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+            সহজ বাংলায় জ্ঞান, শিক্ষা, বই ও দরকারি রিসোর্স
+          </h1>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+            যেকোনো লেখা, বই/PDF, তথ্য বা দরকারি লিংক ১-২ মিনিটে জমা দিন—যাচাইয়ের পর প্রকাশিত হবে।
+          </p>
+        </div>
+        <button onclick="openSubmitModal()" class="shrink-0 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-xs transition">
+          সহজে পোস্ট জমা দিন
+        </button>
+      </div>
+
+      <div class="mt-4 flex flex-col sm:flex-row gap-3">
+        <input id="searchInput" oninput="renderPosts()" type="text" placeholder="শিরোনাম, বিষয় বা কীওয়ার্ড দিয়ে খুঁজুন..."
+          class="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+        <div id="categoryBar" class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0"></div>
+      </div>
+    </section>
+
+    <!-- 2-Column Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Posts Feed -->
+      <div class="lg:col-span-8 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 id="feedHeading" class="text-base font-bold text-slate-900 dark:text-white">প্রকাশিত পোস্টসমূহ</h2>
+          <span id="postCountLabel" class="text-xs text-slate-500 dark:text-slate-400"></span>
+        </div>
+        <div id="postsList" class="space-y-4"></div>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="lg:col-span-4 space-y-5">
+        <!-- Creator Card -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-xs">
+          <div class="text-xs font-semibold uppercase tracking-wider text-brand-700 dark:text-brand-400 mb-1">পরিচিতি</div>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">সুলাইমান হুসাইন (Sulaiman Hossan)</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mt-0.5">শিক্ষক ও কনটেন্ট ক্রিয়েটর</p>
+          <div class="mt-4 space-y-2 text-xs">
+            <a href="https://wa.me/8801602221884" target="_blank" rel="noopener"
+              class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-brand-50 dark:hover:bg-slate-700 border border-slate-200/70 dark:border-slate-700 transition">
+              <span>WhatsApp</span>
+              <span class="font-semibold text-brand-700 dark:text-brand-400">+880 1602-221884</span>
+            </a>
+            <a href="https://www.youtube.com/@sulaimanitv" target="_blank" rel="noopener"
+              class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-brand-50 dark:hover:bg-slate-700 border border-slate-200/70 dark:border-slate-700 transition">
+              <span>YouTube</span>
+              <span class="font-semibold text-slate-800 dark:text-slate-200">SULAIMANI TV</span>
+            </a>
+            <a href="https://facebook.com" target="_blank" rel="noopener"
+              class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-brand-50 dark:hover:bg-slate-700 border border-slate-200/70 dark:border-slate-700 transition">
+              <span>Facebook Page</span>
+              <span class="font-semibold text-slate-800 dark:text-slate-200">Smart Bangla</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 3-Calendar Date Converter -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-xs">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white mb-3">তারিখ রূপান্তরক (Gregorian → বাংলা/হিজরি)</h3>
+          <input id="converterInput" type="date" onchange="updateConverter()"
+            class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm mb-3" />
+          <div id="converterOutput" class="space-y-1.5 text-xs bg-slate-50 dark:bg-slate-800/80 p-3 rounded-xl border border-slate-200/60 dark:border-slate-700"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 mt-12">
+    <div class="max-w-6xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+      <div>মুক্তঘর (Muktoghor) — শিক্ষামূলক ও তথ্যভিত্তিক ডিজিটাল পোর্টাল</div>
+      <div>নির্মাতা: <strong class="text-slate-700 dark:text-slate-200">সুলাইমান হুসাইন (Sulaiman Hossan)</strong></div>
+    </div>
+  </footer>
+
+  <!-- Submit Post Modal -->
+  <div id="submitModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-3">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <h3 class="font-bold text-base text-slate-900 dark:text-white">নতুন পোস্ট জমা দিন</h3>
+        <button onclick="closeModal('submitModal')" class="text-slate-400 hover:text-slate-700 dark:hover:text-white text-lg px-2">✕</button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4">
+        <!-- Step 1 -->
+        <div id="step1">
+          <p class="text-sm font-semibold text-slate-800 dark:text-slate-100 mb-3">আপনি কী জমা দিতে চান?</p>
+          <div id="typeGrid" class="grid grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <!-- Step 2 -->
+        <form id="step2Form" onsubmit="handlePostSubmit(event)" class="hidden space-y-3">
+          <div class="flex items-center justify-between bg-brand-50 dark:bg-brand-900/30 px-3 py-2 rounded-xl text-xs">
+            <span>নির্বাচিত ধরন: <strong id="selectedTypeLabel" class="text-brand-700 dark:text-brand-300"></strong></span>
+            <button type="button" onclick="backToStep1()" class="underline font-semibold text-brand-700 dark:text-brand-300">ধরন বদলান</button>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold mb-1">শিরোনাম *</label>
+            <input id="postTitle" oninput="autoSuggestCategory()" required type="text" placeholder="সংক্ষিপ্ত ও স্পষ্ট শিরোনাম লিখুন"
+              class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold mb-1">বিভাগ / ক্যাটাগরি *</label>
+            <select id="postCategory" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm">
+              <option value="শিক্ষা ও পাঠ">শিক্ষা ও পাঠ</option>
+              <option value="ইসলামিক">ইসলামিক</option>
+              <option value="বই ও PDF">বই ও PDF</option>
+              <option value="বিজ্ঞান ও প্রযুক্তি">বিজ্ঞান ও প্রযুক্তি</option>
+              <option value="দরকারি তথ্য">দরকারি তথ্য</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold mb-1">বিবরণ বা মূল লেখা *</label>
+            <textarea id="postContent" oninput="autoSuggestCategory()" required rows="4" placeholder="বিস্তারিত বিবরণ বা লেখা লিখুন..."
+              class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold mb-1">লিংক বা ফাইল (ঐচ্ছিক)</label>
+            <input id="postLink" type="text" placeholder="https://... অথবা ফাইলের নাম"
+              class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm mb-2" />
+            <input id="postFile" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,.doc,.docx"
+              class="block w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold mb-1">আপনার নাম (ঐচ্ছিক)</label>
+              <input id="submitterName" type="text" placeholder="নাম না দিলে গোপন থাকবে"
+                class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">যোগাযোগ / ইমেইল (ঐচ্ছিক)</label>
+              <input id="submitterContact" type="text" placeholder="ইমেইল বা ফোন"
+                class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm" />
+            </div>
+          </div>
+
+          <div id="captchaBox" class="bg-slate-50 dark:bg-slate-800 p-3 rounded-xl border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2 text-xs">
+            <span id="captchaQuestion" class="font-semibold"></span>
+            <input id="captchaAnswer" type="number" required placeholder="উত্তর"
+              class="w-20 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-sm" />
+          </div>
+
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-xs transition">
+            যাচাইয়ের জন্য জমা দিন
+          </button>
+        </form>
+
+        <!-- Success Box -->
+        <div id="submitSuccess" class="hidden text-center py-4 space-y-3">
+          <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto text-xl font-bold">✓</div>
+          <h4 class="font-bold text-base text-slate-900 dark:text-white">আপনার জমা সফলভাবে গ্রহণ করা হয়েছে!</h4>
+          <p class="text-xs text-slate-600 dark:text-slate-400">অ্যাডমিন অনুমোদনের পর এটি মূল পাতায় প্রকাশিত হবে। নিচের ট্র্যাকিং আইডি সংরক্ষণ করুন:</p>
+          <div id="generatedTrackingId" class="inline-block px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 font-mono font-bold text-sm text-brand-700 dark:text-brand-400"></div>
+          <div>
+            <button onclick="closeModal('submitModal')" class="mt-2 px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-semibold">ঠিক আছে</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Status Check Modal -->
+  <div id="statusModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-3">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-base">জমার অবস্থা যাচাই করুন</h3>
+        <button onclick="closeModal('statusModal')" class="text-slate-400 hover:text-slate-700 dark:hover:text-white text-lg">✕</button>
+      </div>
+      <div class="flex gap-2">
+        <input id="trackingLookupInput" type="text" placeholder="যেমন: MG-2026-1042"
+          class="flex-1 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm uppercase" />
+        <button onclick="checkTrackingStatus()" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-semibold">খুঁজুন</button>
+      </div>
+      <div id="trackingResult" class="text-xs text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800 p-3.5 rounded-xl border border-slate-200/70 dark:border-slate-700">
+        আপনার ট্র্যাকিং আইডি লিখে স্ট্যাটাস দেখুন।
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Modal -->
+  <div id="adminModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-3">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-2xl rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <h3 class="font-bold text-base">অ্যাডমিন মডারেশন প্যানেল</h3>
+        <button onclick="closeModal('adminModal')" class="text-slate-400 hover:text-slate-700 dark:hover:text-white text-lg">✕</button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-4">
+        <div id="adminLoginBox" class="space-y-3">
+          <p class="text-xs text-slate-600 dark:text-slate-400">অপেক্ষমাণ জমা যাচাই ও প্রকাশ করতে অ্যাডমিন PIN (ডিফল্ট: <strong>1234</strong>) দিন।</p>
+          <div class="flex gap-2">
+            <input id="adminPinInput" type="password" placeholder="PIN লিখুন (1234)"
+              class="flex-1 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm" />
+            <button onclick="verifyAdminPin()" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-semibold">প্রবেশ করুন</button>
+          </div>
+          <p id="adminPinError" class="text-xs text-rose-600 hidden">ভুল PIN! অনুগ্রহ করে 1234 দিন।</p>
+        </div>
+        <div id="adminQueueBox" class="hidden space-y-3"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Article Reader Modal -->
+  <div id="readerModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-3">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-2xl rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+        <span id="readerCategory" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-brand-50 text-brand-700 dark:bg-brand-900/40 dark:text-brand-300"></span>
+        <button onclick="closeModal('readerModal')" class="text-slate-400 hover:text-slate-700 dark:hover:text-white text-lg">✕</button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-3">
+        <h2 id="readerTitle" class="text-xl font-bold text-slate-900 dark:text-white"></h2>
+        <div id="readerMeta" class="text-xs text-slate-500 dark:text-slate-400"></div>
+        <div id="readerBody" class="text-sm leading-relaxed text-slate-700 dark:text-slate-200 whitespace-pre-line pt-2"></div>
+        <div id="readerExtra" class="pt-2"></div>
+      </div>
+    </div>
+  </div>
+
+<script>
+const STORAGE_KEY = 'muktoghor_posts_v1';
+const CATEGORIES = ['সব', 'শিক্ষা ও পাঠ', 'ইসলামিক', 'বই ও PDF', 'বিজ্ঞান ও প্রযুক্তি', 'দরকারি তথ্য'];
+const CONTENT_TYPES = [
+  { id: 'article', label: 'আর্টিকেল বা লেখা', icon: '📝' },
+  { id: 'pdf', label: 'বই বা PDF', icon: '📚' },
+  { id: 'image', label: 'ছবি', icon: '🖼️' },
+  { id: 'video', label: 'ভিডিও লিংক', icon: '🎬' },
+  { id: 'edu', label: 'শিক্ষা উপকরণ', icon: '🎓' },
+  { id: 'website', label: 'দরকারি ওয়েবসাইট', icon: '🌐' },
+  { id: 'news', label: 'সংবাদ বা তথ্য', icon: '📰' },
+  { id: 'other', label: 'অন্যান্য রিসোর্স', icon: '📦' }
+];
+
+const SEED_POSTS = [
+  {
+    id: 'MG-2026-1001',
+    type: 'আর্টিকেল বা লেখা',
+    title: 'নূরানী ও প্রাথমিক শিক্ষায় বানান ও উচ্চারণের ভিত্তি মজবুত করার সহজ উপায়',
+    category: 'শিক্ষা ও পাঠ',
+    content: 'শিশুদের প্রাথমিক শিক্ষায় হরফ বা বর্ণের সঠিক উচ্চারণ ও যুক্তবর্ণ চেনানো অত্যন্ত জরুরি। নিয়মিত স্বল্প সময়ের অনুশীলন, ছন্দময় পাঠ এবং বাস্তব উদাহরণের মাধ্যমে শিক্ষার্থীরা খুব সহজেই শুদ্ধ বানান ও পড়ার অভ্যাস গড়ে তুলতে পারে।',
+    author: 'সুলাইমান হুসাইন',
+    status: 'approved',
+    createdAt: '৩০ নভেম্বর ২০২৬'
+  },
+  {
+    id: 'MG-2026-1002',
+    type: 'বই বা PDF',
+    title: 'দৈনন্দিন আমল, দোয়া ও সময় ব্যবস্থাপনার সংক্ষিপ্ত নোটবুক',
+    category: 'ইসলামিক',
+    content: 'দৈনন্দিন জীবনের প্রয়োজনীয় দোয়া, সাপ্তাহিক ও মাসিক পড়ার তালিকা এবং সময়ের সঠিক ব্যবহার নিয়ে সংক্ষিপ্ত পাঠ্য নোট। শিক্ষার্থীরা সহজেই এটি সংরক্ষণ ও অনুশীলন করতে পারবেন।',
+    author: 'সুলাইমান হুসাইন',
+    link: 'https://muktoghor.com/',
+    status: 'approved',
+    createdAt: '২৮ নভেম্বর ২০২৬'
+  },
+  {
+    id: 'MG-2026-1003',
+    type: 'দরকারি ওয়েবসাইট',
+    title: 'ডিজিটাল কন্টেন্ট ও শিক্ষামূলক রিসোর্স গোছানোর সহজ কাঠামো',
+    category: 'বিজ্ঞান ও প্রযুক্তি',
+    content: 'ছোট ও বড় যেকোনো জ্ঞানভিত্তিক পোর্টালে বিষয়বস্তু শ্রেণিবদ্ধ রাখা, দ্রুত খোঁজার সুবিধা এবং সহজ সাবমিশন ব্যবস্থা ব্যবহারকারীদের সময় বাঁচায়।',
+    author: 'সুলাইমান হুসাইন',
+    link: 'https://muktoghor.com/',
+    status: 'approved',
+    createdAt: '২৫ নভেম্বর ২০২৬'
+  }
+];
+
+let selectedCategory = 'সব';
+let selectedType = CONTENT_TYPES[0];
+let captchaNum1 = 3, captchaNum2 = 4;
+let adminUnlocked = false;
+
+function loadPosts() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(SEED_POSTS));
+      return [...SEED_POSTS];
+    }
+    return JSON.parse(raw);
+  } catch {
+    return [...SEED_POSTS];
+  }
+}
+
+function savePosts(list) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+}
+
+function toBnDigits(str) {
+  const map = { '0':'০','1':'১','2':'২','3':'৩','4':'৪','5':'৫','6':'৬','7':'৭','8':'৮','9':'৯' };
+  return String(str).replace(/[0-9]/g, d => map[d]);
+}
+
+function updateCalendarBanner() {
+  const now = new Date();
+  const daysBn = ['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'];
+  const monthsBn = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+  const banglaMonths = ['বৈশাখ','জ্যৈষ্ঠ','আষাঢ়','শ্রাবণ','ভাদ্র','আশ্বিন','কার্তিক','অগ্রহায়ণ','পৌষ','মাঘ','ফাল্গুন','চৈত্র'];
+
+  const gStr = `${daysBn[now.getDay()]}, ${toBnDigits(now.getDate())} ${monthsBn[now.getMonth()]} ${toBnDigits(now.getFullYear())}`;
+  document.getElementById('gregorianDate').textContent = gStr;
+
+  // Approximate Bangladesh Bangla Calendar display
+  const bYear = now.getMonth() > 3 || (now.getMonth() === 3 && now.getDate() >= 14) ? now.getFullYear() - 593 : now.getFullYear() - 594;
+  const bMonthIdx = (now.getMonth() + 8) % 12;
+  const bDay = ((now.getDate() + 15) % 30) + 1;
+  document.getElementById('banglaDate').textContent = `${toBnDigits(bDay)} ${banglaMonths[bMonthIdx]} ${toBnDigits(bYear)} বঙ্গাব্দ`;
+
+  // Islamic Hijri Intl format
+  try {
+    const hStr = new Intl.DateTimeFormat('bn-SA-u-ca-islamic-umalqura', {
+      day: 'numeric', month: 'long', year: 'numeric'
+    }).format(now);
+    document.getElementById('hijriDate').textContent = `${hStr} (আনুমানিক)`;
+  } catch {
+    document.getElementById('hijriDate').textContent = 'হিজরি তারিখ';
+  }
+
+  const convInput = document.getElementById('converterInput');
+  if (!convInput.value) {
+    convInput.value = now.toISOString().slice(0, 10);
+  }
+  updateConverter();
+}
+
+function updateConverter() {
+  const val = document.getElementById('converterInput').value;
+  if (!val) return;
+  const d = new Date(val + 'T12:00:00');
+  if (isNaN(d.getTime())) return;
+  const banglaMonths = ['বৈশাখ','জ্যৈষ্ঠ','আষাঢ়','শ্রাবণ','ভাদ্র','আশ্বিন','কার্তিক','অগ্রহায়ণ','পৌষ','মাঘ','ফাল্গুন','চৈত্র'];
+  const bYear = d.getMonth() > 3 || (d.getMonth() === 3 && d.getDate() >= 14) ? d.getFullYear() - 593 : d.getFullYear() - 594;
+  const bMonth = banglaMonths[(d.getMonth() + 8) % 12];
+  const bDay = ((d.getDate() + 15) % 30) + 1;
+
+  let hijriText = '';
+  try {
+    hijriText = new Intl.DateTimeFormat('bn-SA-u-ca-islamic-umalqura', {
+      day: 'numeric', month: 'long', year: 'numeric'
+    }).format(d);
+  } catch {
+    hijriText = 'হিজরি হিসাব উপলব্ধ নয়';
+  }
+
+  document.getElementById('converterOutput').innerHTML = `
+    <div><strong>বাংলা:</strong> ${toBnDigits(bDay)} ${bMonth} ${toBnDigits(bYear)} বঙ্গাব্দ</div>
+    <div><strong>হিজরি:</strong> ${hijriText}</div>
+  `;
+}
+
+function renderCategories() {
+  const bar = document.getElementById('categoryBar');
+  bar.innerHTML = CATEGORIES.map(cat => {
+    const active = cat === selectedCategory;
+    return `<button onclick="selectCategory('${cat}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
+      active
+        ? 'bg-brand-600 text-white'
+        : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+    }">${cat}</button>`;
+  }).join('');
+}
+
+function selectCategory(cat) {
+  selectedCategory = cat;
+  renderCategories();
+  renderPosts();
+}
+
+function renderPosts() {
+  const allPosts = loadPosts();
+  const pending = allPosts.filter(p => p.status === 'pending');
+  document.getElementById('pendingCount').textContent = toBnDigits(pending.length);
+
+  const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+  const approved = allPosts.filter(p => {
+    if (p.status !== 'approved') return false;
+    const matchCat = selectedCategory === 'সব' || p.category === selectedCategory;
+    const matchQ = !q || p.title.toLowerCase().includes(q) || p.content.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+    return matchCat && matchQ;
+  });
+
+  document.getElementById('postCountLabel').textContent = `${toBnDigits(approved.length)}টি পোস্ট`;
+  const listEl = document.getElementById('postsList');
+
+  if (!approved.length) {
+    listEl.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-8 text-center text-sm text-slate-500">কোনো পোস্ট পাওয়া যায়নি।</div>`;
+    return;
+  }
+
+  listEl.innerHTML = approved.map(post => `
+    <article onclick="openReader('${post.id}')" class="cursor-pointer bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 hover:border-brand-400 dark:hover:border-brand-600 transition shadow-xs">
+      <div class="flex items-center justify-between gap-2 text-xs mb-2">
+        <span class="px-2.5 py-0.5 rounded-full font-semibold bg-brand-50 text-brand-700 dark:bg-brand-900/40 dark:text-brand-300">${post.category}</span>
+        <span class="text-slate-400">${post.type} • ${post.createdAt}</span>
+      </div>
+      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-snug">${post.title}</h3>
+      <p class="text-sm text-slate-600 dark:text-slate-300 mt-1.5 line-clamp-3">${post.content}</p>
+      <div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+        <span>লেখক/জমাদানকারী: <strong class="text-slate-700 dark:text-slate-200">${post.author || 'গোপন'}</strong></span>
+        <span class="text-brand-700 dark:text-brand-400 font-semibold">বিস্তারিত পড়ুন →</span>
+      </div>
+    </article>
+  `).join('');
+}
+
+function openReader(id) {
+  const post = loadPosts().find(p => p.id === id);
+  if (!post) return;
+  document.getElementById('readerCategory').textContent = post.category;
+  document.getElementById('readerTitle').textContent = post.title;
+  document.getElementById('readerMeta').textContent = `${post.type} • লেখক: ${post.author || 'গোপন'} • ${post.createdAt}`;
+  document.getElementById('readerBody').textContent = post.content;
+  const extra = document.getElementById('readerExtra');
+  let extraHtml = '';
+  if (post.link) {
+    extraHtml += `<a href="${post.link}" target="_blank" rel="noopener" class="inline-block px-3.5 py-2 rounded-xl bg-brand-600 text-white text-xs font-semibold">সংযুক্ত লিংক খুলুন ↗</a>`;
+  }
+  if (post.fileName) {
+    extraHtml += `<div class="mt-2 text-xs text-slate-500">সংযুক্ত ফাইল: <strong>${post.fileName}</strong></div>`;
+  }
+  extra.innerHTML = extraHtml;
+  document.getElementById('readerModal').classList.remove('hidden');
+}
+
+function openSubmitModal() {
+  document.getElementById('step1').classList.remove('hidden');
+  document.getElementById('step2Form').classList.add('hidden');
+  document.getElementById('submitSuccess').classList.add('hidden');
+  document.getElementById('typeGrid').innerHTML = CONTENT_TYPES.map(t => `
+    <button type="button" onclick="chooseType('${t.id}')" class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-brand-500 hover:bg-brand-50/50 dark:hover:bg-slate-800 text-left transition">
+      <span class="text-xl">${t.icon}</span>
+      <span class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100">${t.label}</span>
+    </button>
+  `).join('');
+  document.getElementById('submitModal').classList.remove('hidden');
+}
+
+function chooseType(id) {
+  selectedType = CONTENT_TYPES.find(t => t.id === id) || CONTENT_TYPES[0];
+  document.getElementById('selectedTypeLabel').textContent = selectedType.label;
+  captchaNum1 = Math.floor(Math.random() * 6) + 2;
+  captchaNum2 = Math.floor(Math.random() * 6) + 1;
+  document.getElementById('captchaQuestion').textContent = `যাচাইকরণ: ${toBnDigits(captchaNum1)} + ${toBnDigits(captchaNum2)} = ?`;
+  document.getElementById('captchaAnswer').value = '';
+  document.getElementById('step1').classList.add('hidden');
+  document.getElementById('step2Form').classList.remove('hidden');
+}
+
+function backToStep1() {
+  document.getElementById('step2Form').classList.add('hidden');
+  document.getElementById('step1').classList.remove('hidden');
+}
+
+function autoSuggestCategory() {
+  const txt = ((document.getElementById('postTitle').value || '') + ' ' + (document.getElementById('postContent').value || '')).toLowerCase();
+  const sel = document.getElementById('postCategory');
+  if (/নামাজ|কুরআন|হাদিস|ইসলাম|দোয়া|মাদরাসা|রোজ|হজ/.test(txt)) sel.value = 'ইসলামিক';
+  else if (/pdf|বই|গাইড|নোট|পাঠ্য/.test(txt)) sel.value = 'বই ও PDF';
+  else if (/বিজ্ঞান|প্রযুক্তি|কম্পিউটার|ইন্টারনেট|এআই|ai/.test(txt)) sel.value = 'বিজ্ঞান ও প্রযুক্তি';
+  else if (/শিক্ষা|স্কুল|পরীক্ষা|শিক্ষক|বানান|গণিত/.test(txt)) sel.value = 'শিক্ষা ও পাঠ';
+}
+
+function handlePostSubmit(e) {
+  e.preventDefault();
+  const ans = Number(document.getElementById('captchaAnswer').value);
+  if (ans !== captchaNum1 + captchaNum2) {
+    alert('যাচাইকরণের গণিত উত্তরটি সঠিক নয়। আবার চেষ্টা করুন।');
+    return;
+  }
+
+  const title = document.getElementById('postTitle').value.trim();
+  const category = document.getElementById('postCategory').value;
+  const content = document.getElementById('postContent').value.trim();
+  const link = document.getElementById('postLink').value.trim();
+  const fileInput = document.getElementById('postFile');
+  const fileName = fileInput.files && fileInput.files[0] ? fileInput.files[0].name : '';
+  const author = document.getElementById('submitterName').value.trim();
+  const contact = document.getElementById('submitterContact').value.trim();
+
+  const trackingId = `MG-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+  const posts = loadPosts();
+  posts.unshift({
+    id: trackingId,
+    type: selectedType.label,
+    title,
+    category,
+    content,
+    link,
+    fileName,
+    author: author || 'গোপন জমাদানকারী',
+    contact,
+    status: 'pending',
+    createdAt: 'আজ'
+  });
+  savePosts(posts);
+  renderPosts();
+
+  document.getElementById('step2Form').reset();
+  document.getElementById('step2Form').classList.add('hidden');
+  document.getElementById('submitSuccess').classList.remove('hidden');
+  document.getElementById('generatedTrackingId').textContent = trackingId;
+}
+
+function openStatusModal() {
+  document.getElementById('trackingResult').textContent = 'আপনার ট্র্যাকিং আইডি লিখে স্ট্যাটাস দেখুন।';
+  document.getElementById('statusModal').classList.remove('hidden');
+}
+
+function checkTrackingStatus() {
+  const code = (document.getElementById('trackingLookupInput').value || '').trim().toUpperCase();
+  const found = loadPosts().find(p => p.id.toUpperCase() === code);
+  const box = document.getElementById('trackingResult');
+  if (!found) {
+    box.innerHTML = `<span class="text-rose-600 font-semibold">এই ট্র্যাকিং আইডিতে কোনো জমা পাওয়া যায়নি।</span>`;
+    return;
+  }
+  const statusMap = {
+    pending: '<span class="text-amber-600 font-bold">অপেক্ষমাণ (অ্যাডমিন যাচাইয়ের অপেক্ষায়)</span>',
+    approved: '<span class="text-emerald-600 font-bold">প্রকাশিত (মূল পাতায় অনুমোদিত)</span>',
+    rejected: '<span class="text-rose-600 font-bold">বাতিলকৃত</span>'
+  };
+  box.innerHTML = `
+    <div><strong>শিরোনাম:</strong> ${found.title}</div>
+    <div class="mt-1"><strong>অবস্থা:</strong> ${statusMap[found.status] || found.status}</div>
+  `;
+}
+
+function openAdminModal() {
+  document.getElementById('adminModal').classList.remove('hidden');
+  if (adminUnlocked) {
+    document.getElementById('adminLoginBox').classList.add('hidden');
+    document.getElementById('adminQueueBox').classList.remove('hidden');
+    renderAdminQueue();
+  } else {
+    document.getElementById('adminLoginBox').classList.remove('hidden');
+    document.getElementById('adminQueueBox').classList.add('hidden');
+  }
+}
+
+function verifyAdminPin() {
+  const pin = (document.getElementById('adminPinInput').value || '').trim();
+  if (pin === '1234') {
+    adminUnlocked = true;
+    document.getElementById('adminPinError').classList.add('hidden');
+    document.getElementById('adminLoginBox').classList.add('hidden');
+    document.getElementById('adminQueueBox').classList.remove('hidden');
+    renderAdminQueue();
+  } else {
+    document.getElementById('adminPinError').classList.remove('hidden');
+  }
+}
+
+function renderAdminQueue() {
+  const posts = loadPosts();
+  const pending = posts.filter(p => p.status === 'pending');
+  const box = document.getElementById('adminQueueBox');
+  if (!pending.length) {
+    box.innerHTML = `<div class="text-sm text-slate-500 py-4 text-center">বর্তমানে কোনো অপেক্ষমাণ পোস্ট নেই।</div>`;
+    return;
+  }
+  box.innerHTML = pending.map(p => `
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 space-y-2">
+      <div class="flex items-center justify-between text-xs">
+        <span class="font-mono font-bold text-brand-700 dark:text-brand-400">${p.id}</span>
+        <span>${p.category} • ${p.type}</span>
+      </div>
+      <div class="font-bold text-sm text-slate-900 dark:text-white">${p.title}</div>
+      <p class="text-xs text-slate-600 dark:text-slate-300">${p.content}</p>
+      <div class="text-[11px] text-slate-500">জমাদানকারী: ${p.author} ${p.contact ? `(${p.contact})` : ''}</div>
+      <div class="flex gap-2 pt-1">
+        <button onclick="moderatePost('${p.id}', 'approved')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">অনুমোদন ও প্রকাশ</button>
+        <button onclick="moderatePost('${p.id}', 'rejected')" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold">বাতিল করুন</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function moderatePost(id, status) {
+  const posts = loadPosts().map(p => p.id === id ? { ...p, status } : p);
+  savePosts(posts);
+  renderPosts();
+  renderAdminQueue();
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.add('hidden');
+}
+
+function resetHome() {
+  selectedCategory = 'সব';
+  document.getElementById('searchInput').value = '';
+  renderCategories();
+  renderPosts();
+}
+
+function toggleTheme() {
+  const html = document.documentElement;
+  const isDark = html.classList.toggle('dark');
+  document.getElementById('themeIcon').textContent = isDark ? '☀️' : '🌙';
+}
+
+updateCalendarBanner();
+renderCategories();
+renderPosts();
+</script>
+</body>
+</html>
